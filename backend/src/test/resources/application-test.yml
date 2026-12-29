@@ -1,0 +1,26 @@
+spring:
+  datasource:
+    url: ${CLOUDVAULT_TEST_DB_URL:jdbc:postgresql://127.0.0.1:5433/cloudvault_test}
+    username: ${CLOUDVAULT_DB_USER:cloudvault}
+    password: ${CLOUDVAULT_DB_PASSWORD:cloudvault_dev_pg}
+    driver-class-name: org.postgresql.Driver
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    open-in-view: false
+  flyway:
+    enabled: true
+    clean-disabled: false
+
+cloudvault:
+  security:
+    jwt-secret: test-only-jwt-secret-minimum-64-chars-entropy-9876543210abcdef9876543210
+    master-encryption-key-base64: MDEyMzQ1Njc4OWFiY2RlZjAxMjM0NTY3ODlhYmNkZWY=
+    auth-rate-limit-per-minute: 1000
+  cost-protection:
+    enabled: true
+    zero-overage-mode: true
+    unknown-usage-policy: BLOCK
+    budget-exceeded-policy: BLOCK
+    stale-threshold-seconds: 3600
+    reservation-ttl-seconds: 60

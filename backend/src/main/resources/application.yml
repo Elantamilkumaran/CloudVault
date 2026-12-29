@@ -1,0 +1,53 @@
+server:
+  port: ${SERVER_PORT:8080}
+
+spring:
+  application:
+    name: cloudvault-backend
+  datasource:
+    url: ${CLOUDVAULT_DB_URL:jdbc:postgresql://127.0.0.1:5433/cloudvault}
+    username: ${CLOUDVAULT_DB_USER:cloudvault}
+    password: ${CLOUDVAULT_DB_PASSWORD:cloudvault_dev_pg}
+    driver-class-name: org.postgresql.Driver
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    open-in-view: false
+    properties:
+      hibernate:
+        jdbc:
+          time_zone: UTC
+  flyway:
+    enabled: true
+    locations: classpath:db/migration
+  servlet:
+    multipart:
+      max-file-size: 512MB
+      max-request-size: 520MB
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+  endpoint:
+    health:
+      show-details: when_authorized
+
+cloudvault:
+  security:
+    jwt-secret: ${CLOUDVAULT_JWT_SECRET:dev-only-jwt-secret-change-in-production-64-chars-minimum-entropy-0123456789}
+    access-token-expiration-seconds: 900
+    refresh-token-expiration-seconds: 604800
+    master-encryption-key-base64: ${CLOUDVAULT_MASTER_KEY:MDEyMzQ1Njc4OWFiY2RlZjAxMjM0NTY3ODlhYmNkZWY=}
+    cors-allowed-origins: ${CLOUDVAULT_CORS_ORIGINS:http://localhost:5173}
+    auth-rate-limit-per-minute: 30
+  cost-protection:
+    enabled: ${CLOUDVAULT_COST_PROTECTION_ENABLED:true}
+    zero-overage-mode: ${CLOUDVAULT_ZERO_OVERAGE_MODE:true}
+    unknown-usage-policy: BLOCK
+    budget-exceeded-policy: BLOCK
+    stale-threshold-seconds: ${CLOUDVAULT_STALE_THRESHOLD_SECONDS:3600}
+    reservation-ttl-seconds: 300
+    max-single-upload-bytes: 536870912
+    default-presigned-url-ttl-seconds: 120
